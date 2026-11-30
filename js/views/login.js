@@ -28,6 +28,5 @@ export default function login(root) {
     h('h2', {}, 'Iniciar sesión'),
     field('Email', email), field('Contraseña', pass),
     h('div', { class: 'row' },
-      h('button', { class: 'btn primary', onclick: signIn }, 'Entrar'),
-      h('button', { class: 'btn', onclick: signUp }, 'Crear cuenta'))));
+      h('button', { class: 'btn primary', onclick: signIn }, 'Entrar'))));
 }
