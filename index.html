@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Fichajes</title>
+  <script>try{const t=JSON.parse(localStorage.getItem('fichajes:v1')).theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Fichajes</h1>
+    <button id="theme" class="btn icon" aria-label="Cambiar tema"></button>
+  </header>
+  <nav id="nav" class="tabs">
+    <a href="#/today" data-route="today">Fichar</a>
+    <a href="#/history" data-route="history">Historial</a>
+    <a href="#/vacations" data-route="vacations">Vacaciones</a>
+    <a href="#/data" data-route="data">Datos</a>
+  </nav>
+  <main id="app"></main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
