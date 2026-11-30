@@ -22,7 +22,8 @@ export function dayStatus(list) {
   return { status, breakUsed: list.some(p => p.type === 'break_start') };
 }
 
-/** Minutos trabajados (el descanso no cuenta). Si el día es hoy y sigue abierto, cuenta hasta ahora. */
+/** Minutos trabajados (el descanso no cuenta). Si el día es hoy y sigue abierto, cuenta hasta ahora.
+ *  Si no hay fichaje de descanso, se descuenta el descanso estándar (CONFIG.breakMinutes). */
 export function workedMinutes(list, now = new Date()) {
   let work = 0, start = null;
   for (const p of list) {
@@ -31,6 +32,7 @@ export function workedMinutes(list, now = new Date()) {
     else if (start != null) { work += (t - start) / 6e4; start = null; }
   }
   if (start != null && dateKey(now) === list[0].ts.slice(0, 10) && now > start) work += (now - start) / 6e4;
+  if (!list.some(p => p.type === 'break_start' && list.at(-1)?.type === 'out')) work = Math.max(0, work - CONFIG.breakMinutes);
   return work;
 }
 
