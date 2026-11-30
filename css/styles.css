@@ -39,3 +39,4 @@ textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem}
 .dlg::backdrop{background:#0008}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:10}
 @media (prefers-reduced-motion:no-preference){.btn{transition:border-color .15s}}
+[hidden]{display:none!important}

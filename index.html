@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Fichajes</title>
-  <script>try{const t=JSON.parse(localStorage.getItem('fichajes:v1')).theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+  <script>try{const t=localStorage.getItem('fichajes:theme')||JSON.parse(localStorage.getItem('fichajes:v1')).theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="top">
     <h1>Fichajes</h1>
-    <button id="theme" class="btn icon" aria-label="Cambiar tema"></button>
+    <div class="row" style="align-items:center">
+      <button id="logout" class="btn" hidden>Salir</button>
+      <button id="theme" class="btn icon" aria-label="Cambiar tema"></button>
+    </div>
   </header>
   <nav id="nav" class="tabs">
     <a href="#/today" data-route="today">Fichar</a>
