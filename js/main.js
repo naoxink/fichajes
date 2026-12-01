@@ -8,8 +8,9 @@ import today from './views/today.js';
 import history from './views/history.js';
 import vacations from './views/vacations.js';
 import data from './views/data.js';
+import calendar from './views/calendar.js';
 
-const routes = { today, history, vacations, data };
+const routes = { today, history, vacations, data, calendar };
 const root = document.getElementById('app');
 const nav = document.getElementById('nav');
 const themeBtn = document.getElementById('theme');

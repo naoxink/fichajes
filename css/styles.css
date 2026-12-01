@@ -40,3 +40,17 @@ textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:10}
 @media (prefers-reduced-motion:no-preference){.btn{transition:border-color .15s}}
 [hidden]{display:none!important}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{text-align:center;font-size:.8rem;color:var(--muted);padding-bottom:2px}
+.day{font:inherit;display:flex;flex-direction:column;gap:2px;align-items:flex-start;min-height:62px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer;text-align:left;min-width:0}
+.day:hover{border-color:var(--accent)}
+.day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.day .n{font-size:.8rem;color:var(--muted)}
+.day .w{font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+.day .b{font-size:.75rem;font-variant-numeric:tabular-nums}
+.day .v{font-size:.75rem;font-weight:600;color:var(--vac)}
+.day.wknd{background:var(--bg)}
+.day.vac{border-color:var(--vac);background:color-mix(in srgb,var(--vac) 14%,var(--card))}
+.day.today .n{color:var(--accent);font-weight:700}
+.day.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+@media (max-width:520px){.day{min-height:52px;padding:4px}.day .b{display:none}}
