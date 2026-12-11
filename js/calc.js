@@ -36,11 +36,28 @@ export function workedMinutes(list, now = new Date()) {
   return work;
 }
 
-/** Hora estimada de salida para completar la jornada ajustada por el saldo mensual. */
+/** Descuento aplicado al saldo por descansos superiores al estándar. */
+export function breakOverage(list = [], now = new Date()) {
+  let total = 0, start = null;
+  for (const p of list) {
+    if (p.type === 'break_start') start = parseTs(p.ts);
+    else if (p.type === 'break_end' && start != null) {
+      total += (parseTs(p.ts) - start) / 6e4;
+      start = null;
+    }
+  }
+  if (start != null && now > start) total += (now - start) / 6e4;
+  return Math.max(0, total - CONFIG.breakMinutes);
+}
+
+/** Hora estimada de salida desde la entrada, ajustada por el saldo mensual anterior a hoy. */
 export function estimatedExit(list = [], monthlyBalance, now = new Date()) {
   if (list.length && dayStatus(list).status === 'idle') return null;
-  const remaining = CONFIG.workMinutes - monthlyBalance - workedMinutes(list, now);
-  return new Date(now.getTime() + Math.max(0, remaining) * 6e4);
+  const entry = list.find(p => p.type === 'in');
+  const start = entry ? parseTs(entry.ts) : now;
+  const appliedBalance = monthlyBalance - breakOverage(list, now);
+  const breakMinutes = list.some(p => p.type === 'break_start') ? CONFIG.breakMinutes : 0;
+  return new Date(start.getTime() + (CONFIG.workMinutes + breakMinutes - appliedBalance) * 6e4);
 }
 
 /** Resumen de un rango [from, to] (claves AAAA-MM-DD). Los días con fichajes esperan CONFIG.workMinutes; las vacaciones no cuentan. */

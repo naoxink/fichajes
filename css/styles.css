@@ -29,6 +29,7 @@ textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem}
 .clock{font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0}
 .exit-row{display:flex;gap:8px;align-items:center;color:var(--muted);margin:-2px 0 10px}
 .exit-clock{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.exit-detail{color:var(--muted);font-size:.85rem;margin:-6px 0 10px}
 .list{list-style:none;margin:0;padding:0}
 .punch{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .punch .time{font-variant-numeric:tabular-nums;font-weight:600}.punch .note{flex:1;color:var(--muted);min-width:0;overflow-wrap:anywhere}

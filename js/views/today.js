@@ -2,7 +2,7 @@ import { h, toast } from '../ui.js';
 import { parseLines } from '../io.js';
 import { getState, addPunches } from '../store.js';
 import { CONFIG, TYPES } from '../config.js';
-import { dayStatus, estimatedExit, summarize } from '../calc.js';
+import { breakOverage, dayStatus, estimatedExit, summarize } from '../calc.js';
 import { dateKey, tsOf, addDays, startOfWeek, monthRange, fmtDur, fmtDate, balanceClass } from '../utils.js';
 
 const STATUS = { idle: 'Sin fichar', working: 'Trabajando', break: 'En descanso' };
@@ -40,10 +40,13 @@ export default function today(root) {
     const sum = (f, t) => summarize(st, f, t, now);
     const wk = startOfWeek(now), [m1, m2] = monthRange(now.getFullYear(), now.getMonth());
     const stat = (label, r) => h('div', { class: 'stat' }, h('small', {}, label), h('b', { class: balanceClass(r.balance) }, fmtDur(r.balance, true)), h('span', {}, 'Trabajado ' + fmtDur(r.worked)));
-    const day = sum(key, key);
+    const day = sum(key, key), dayRow = day.rows[0];
     const month = sum(m1, m2);
-    const exit = day.vacation ? null : estimatedExit(day.list || [], month.balance, now);
-    exitClock.textContent = day.vacation ? 'No aplica' : exit ? exit.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : 'Jornada finalizada';
+    const priorBalance = month.balance - (day.balance || 0);
+    const appliedBalance = priorBalance - breakOverage(dayRow?.list || [], now);
+    const exit = dayRow?.vacation ? null : estimatedExit(dayRow?.list || [], priorBalance, now);
+    exitClock.textContent = dayRow?.vacation ? 'No aplica' : exit ? exit.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : 'Jornada finalizada';
+    exitDetail.textContent = dayRow?.vacation ? '' : `Saldo aplicado: ${fmtDur(appliedBalance, true)}`;
     live.replaceChildren(
       h('div', { class: 'card' }, h('h2', {}, 'Saldo'), h('div', { class: 'grid' },
         stat('Hoy', day), stat('Esta semana', sum(dateKey(wk), dateKey(addDays(wk, 6)))), stat('Este mes', month))),
@@ -57,10 +60,12 @@ export default function today(root) {
 
   const clock = h('div', { class: 'clock' });
   const exitClock = h('div', { class: 'exit-clock' });
+  const exitDetail = h('div', { class: 'exit-detail' });
   root.append(
     h('div', { class: 'card' },
       h('div', { class: 'muted' }, fmtDate(key)), clock,
       h('div', { class: 'exit-row' }, h('span', {}, 'Salida estimada'), exitClock),
+      exitDetail,
       h('span', { class: 'status' }, STATUS[status]),
       s.vacations.includes(key) ? h('p', { class: 'badge' }, 'Hoy está marcado como vacaciones: no cuenta como jornada.') : null,
       h('div', { class: 'grid', style: 'margin-top:14px' },
