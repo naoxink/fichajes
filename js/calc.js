@@ -36,6 +36,13 @@ export function workedMinutes(list, now = new Date()) {
   return work;
 }
 
+/** Hora estimada de salida para completar la jornada ajustada por el saldo mensual. */
+export function estimatedExit(list, monthlyBalance, now = new Date()) {
+  if (list.length && dayStatus(list).status === 'idle') return null;
+  const remaining = CONFIG.workMinutes - monthlyBalance - workedMinutes(list, now);
+  return new Date(now.getTime() + Math.max(0, remaining) * 6e4);
+}
+
 /** Resumen de un rango [from, to] (claves AAAA-MM-DD). Los días con fichajes esperan CONFIG.workMinutes; las vacaciones no cuentan. */
 export function summarize(state, from, to, now = new Date()) {
   const days = groupByDay(state.punches), vac = new Set(state.vacations);
