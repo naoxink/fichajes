@@ -37,7 +37,7 @@ export function workedMinutes(list, now = new Date()) {
 }
 
 /** Hora estimada de salida para completar la jornada ajustada por el saldo mensual. */
-export function estimatedExit(list, monthlyBalance, now = new Date()) {
+export function estimatedExit(list = [], monthlyBalance, now = new Date()) {
   if (list.length && dayStatus(list).status === 'idle') return null;
   const remaining = CONFIG.workMinutes - monthlyBalance - workedMinutes(list, now);
   return new Date(now.getTime() + Math.max(0, remaining) * 6e4);

@@ -42,7 +42,7 @@ export default function today(root) {
     const stat = (label, r) => h('div', { class: 'stat' }, h('small', {}, label), h('b', { class: balanceClass(r.balance) }, fmtDur(r.balance, true)), h('span', {}, 'Trabajado ' + fmtDur(r.worked)));
     const day = sum(key, key);
     const month = sum(m1, m2);
-    const exit = day.vacation ? null : estimatedExit(day.list, month.balance, now);
+    const exit = day.vacation ? null : estimatedExit(day.list || [], month.balance, now);
     exitClock.textContent = day.vacation ? 'No aplica' : exit ? exit.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : 'Jornada finalizada';
     live.replaceChildren(
       h('div', { class: 'card' }, h('h2', {}, 'Saldo'), h('div', { class: 'grid' },
